@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}История заказов - FreshGo{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">История заказов</h1>
+
+{% if orders %}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Номер заказа</th>
+                        <th>Дата</th>
+                        <th>Сумма</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.created|date:"d.m.Y" }}</td>
+                        <td>{{ order.total_cost }} ₽</td>
+                        <td>
+                            <span class="badge 
+                                {% if order.status == 'DELIVERED' %}bg-success
+                                {% elif order.status == 'CANCELLED' %}bg-danger
+                                {% elif order.status == 'DELIVERY' %}bg-primary
+                                {% elif order.status == 'ASSEMBLY' %}bg-info
+                                {% elif order.status == 'CONFIRMED' %}bg-warning text-dark
+                                {% else %}bg-secondary{% endif %}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'orders:detail' order.id %}" 
+                               class="btn btn-sm btn-outline-success">
+                                <i class="bi-eye"></i> Подробнее
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="bi-cart fs-1 text-muted"></i>
+    <h3 class="mt-3">У вас пока нет заказов</h3>
+    <p class="text-muted">Сделайте свой первый заказ</p>
+    <a href="{% url 'products:list' %}" class="btn btn-success btn-lg">
+        <i class="bi-shop"></i> Перейти в каталог
+    </a>
+</div>
+{% endif %}
+{% endblock %}

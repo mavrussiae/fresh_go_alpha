@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Профиль - FreshGo{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-person-circle fs-1 text-success"></i>
+                </div>
+                <h5 class="card-title">{{ user.get_full_name|default:user.username }}</h5>
+                <p class="text-muted">{{ user.email }}</p>
+                <p class="text-muted small">Зарегистрирован: {{ user.date_joined|date:"d.m.Y" }}</p>
+                <a href="{% url 'users:logout' %}" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Выйти
+                </a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0"><i class="bi bi-gear"></i> Настройки</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <a href="{% url 'users:orders' %}" class="text-decoration-none">
+                            <i class="bi bi-bag"></i> Мои заказы
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="text-decoration-none">
+                            <i class="bi bi-heart"></i> Избранное
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="#" class="text-decoration-none">
+                            <i class="bi bi-key"></i> Сменить пароль
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0"><i class="bi bi-person-lines-fill"></i> Личная информация</h6>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="id_first_name" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="id_first_name" 
+                                   name="first_name" value="{{ user.first_name }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_last_name" class="form-label">Фамилия</label>
+                            <input type="text" class="form-control" id="id_last_name" 
+                                   name="last_name" value="{{ user.last_name }}">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="id_email" 
+                               name="email" value="{{ user.email }}" readonly>
+                        <div class="form-text">Для смены email обратитесь в поддержку</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_phone" class="form-label">Телефон</label>
+                        <input type="tel" class="form-control" id="id_phone" 
+                               name="phone" placeholder="+7 (999) 123-45-67">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_address" class="form-label">Адрес доставки</label>
+                        <textarea class="form-control" id="id_address" name="address" 
+                                  rows="3" placeholder="Город, улица, дом, квартира"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Сохранить изменения
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header bg-warning text-dark">
+                <h6 class="mb-0"><i class="bi bi-shield-check"></i> Безопасность</h6>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Последний вход: {{ user.last_login|date:"d.m.Y H:i" }}</p>
+                <a href="#" class="btn btn-outline-warning btn-sm">
+                    <i class="bi bi-key"></i> Сменить пароль
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

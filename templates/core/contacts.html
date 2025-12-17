@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты - FreshGo{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="display-4 text-center mb-5">Контакты</h1>
+            
+            <!-- Карточки с контактами -->
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi-telephone-outbound fs-1 text-success mb-3"></i>
+                            <h4>Телефонная поддержка</h4>
+                            <p class="text-muted mb-2">+7 (999) 123-45-67</p>
+                            <p class="small text-muted">Работаем круглосуточно</p>
+                            <button class="btn btn-outline-success mt-2">
+                                <i class="bi-telephone me-1"></i> Позвонить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi-chat-dots fs-1 text-success mb-3"></i>
+                            <h4>Онлайн-чат</h4>
+                            <p class="text-muted mb-2">Быстрые ответы на вопросы</p>
+                            <p class="small text-muted">Ответим в течение 5 минут</p>
+                            <button class="btn btn-outline-success mt-2">
+                                <i class="bi-chat me-1"></i> Начать чат
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Форма обратной связи -->
+            <div class="card shadow-lg border-0 mb-5">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Форма обратной связи</h4>
+                </div>
+                <div class="card-body p-5">
+                    <form id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Ваше имя *</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Телефон *</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Тема *</label>
+                            <select class="form-select" id="subject" required>
+                                <option value="">Выберите тему</option>
+                                <option value="order">Вопрос по заказу</option>
+                                <option value="delivery">Доставка</option>
+                                <option value="quality">Качество товаров</option>
+                                <option value="payment">Оплата</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Сообщение *</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="agree" required>
+                            <label class="form-check-label" for="agree">
+                                Я согласен на обработку персональных данных
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="bi-send me-2"></i> Отправить сообщение
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Часто задаваемые вопросы -->
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Часто задаваемые вопросы</h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Какой срок доставки?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Доставка осуществляется на следующий день после оформления заказа. 
+                                    Вы можете выбрать удобный интервал времени доставки.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Можно ли изменить заказ после оформления?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да, вы можете изменить заказ в течение 2 часов после оформления. 
+                                    Для этого свяжитесь с нашей службой поддержки.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Какие способы оплаты доступны?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Мы принимаем наличные при получении, банковские карты (Visa, MasterCard, Мир), 
+                                    а также онлайн-платежи через СБП.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Что делать, если товар пришел поврежденным?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Если товар пришел поврежденным, свяжитесь с нами в течение 24 часов. 
+                                    Мы организуем замену или возврат средств.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Дополнительная информация -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="bi-building text-success me-2"></i> Юридическая информация</h5>
+                            <p class="mb-1"><strong>ООО "ФрешГо"</strong></p>
+                            <p class="mb-1">ИНН: 1234567890</p>
+                            <p class="mb-1">ОГРН: 1234567890123</p>
+                            <p class="mb-0">Адрес: г. Москва, ул. Примерная, д. 1</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="bi-shield-check text-success me-2"></i> Безопасность и гарантии</h5>
+                            <p>Мы гарантируем:</p>
+                            <ul class="mb-0">
+                                <li>Конфиденциальность ваших данных</li>
+                                <li>Безопасность платежей</li>
+                                <li>Качество всех товаров</li>
+                                <li>Соблюдение сроков доставки</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.');
+        this.reset();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,137 @@
+/* Основные стили для FreshGo */
+
+/* Общие стили */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Карточки товаров */
+.product-card {
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-image {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Карусель на главной */
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+}
+
+/* Цены */
+.price {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #198754;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Кнопки */
+.btn-success {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+    border-color: #146c43;
+}
+
+/* Корзина */
+.cart-item-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+/* Профиль пользователя */
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #198754;
+}
+
+/* Уведомления */
+.alert {
+    border-radius: 0.5rem;
+}
+
+/* Хлебные крошки */
+.breadcrumb {
+    background-color: transparent;
+    padding: 0;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .product-card .card-body {
+        padding: 1rem;
+    }
+    
+    .product-image {
+        height: 150px;
+    }
+    
+    .carousel-item img {
+        height: 250px;
+    }
+}
+
+/* Стили для изображений товаров */
+.product-image {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    background-color: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Адаптивность для изображений */
+@media (max-width: 768px) {
+    .product-image {
+        height: 150px;
+    }
+}
+
+/* Стили для изображений категорий */
+.category-image {
+    height: 120px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Карточки с тенями и анимацией */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0,0,0,.125);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
